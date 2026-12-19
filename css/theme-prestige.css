@@ -1276,6 +1276,3 @@ a.reset-btn,
 }
 .offcanvas .social a:hover, .offcanvas .social a:focus { background: var(--ph-ink); color: #fff; }
 
-/* Body-type tiles: the last tile closes the row (--ph-tile-span) instead of
-   leaving a hole to the right of "Everything". */
-.ph-tiles { background-color: var(--ph-line-dark); }
