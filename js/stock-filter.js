@@ -133,12 +133,13 @@
     }
 
     form.addEventListener('submit', function (e) { e.preventDefault(); apply(true); });
-    Object.keys(f).forEach(function (k) {
-        if (!f[k]) return;
-        f[k].addEventListener('change', function () {
-            if (k === 'make') modelOptions(val(f.make), false);
+    form.addEventListener('change', function (e) {
+        try {
+            if (e.target && e.target.name === 'make') modelOptions(val(f.make), false);
             apply(true);
-        });
+        } catch (err) {
+            if (window.console && console.error) console.error('stock filter:', err);
+        }
     });
 
     /* Sorting, in place. The select used to submit the form, which cannot work
