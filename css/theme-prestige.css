@@ -1218,25 +1218,33 @@ a.reset-btn,
 }
 
 /* Outline buttons sat black on black on the ink panels. */
+/* !important because the stock-page rule above pins .btn-outline-secondary to
+   ink with !important - which is how the finance card's call button ended up
+   black on black. */
 .text-bg-primary .btn-outline-secondary,
 .text-bg-primary-l .btn-outline-secondary,
 .text-bg-primary-d .btn-outline-secondary,
 .text-bg-primary .btn-outline-light,
 .text-bg-primary-l .btn-outline-light,
 .text-bg-primary-d .btn-outline-light {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, .6);
-    color: #fff;
+    background: transparent !important;
+    border-color: rgba(255, 255, 255, .6) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6) !important;
+    color: #fff !important;
 }
 .text-bg-primary .btn-outline-secondary:hover,
+.text-bg-primary .btn-outline-secondary:focus,
 .text-bg-primary-l .btn-outline-secondary:hover,
+.text-bg-primary-l .btn-outline-secondary:focus,
 .text-bg-primary-d .btn-outline-secondary:hover,
+.text-bg-primary-d .btn-outline-secondary:focus,
 .text-bg-primary .btn-outline-light:hover,
 .text-bg-primary-l .btn-outline-light:hover,
 .text-bg-primary-d .btn-outline-light:hover {
-    background: #fff;
-    border-color: #fff;
-    color: var(--ph-ink);
+    background: #fff !important;
+    border-color: #fff !important;
+    box-shadow: inset 0 0 0 1px #fff !important;
+    color: var(--ph-ink) !important;
 }
 
 /* Footer social icons: bigger tap targets with room between them. */
