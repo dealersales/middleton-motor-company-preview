@@ -1174,3 +1174,100 @@ a.reset-btn,
     .ph-svc-card { padding: 1.6rem; }
     .ph-svc-feature { padding: 1.6rem; }
 }
+
+
+/* ==========================================================================
+   Preview feedback round — 19 Dec 2026
+   ========================================================================== */
+
+/* The dealer's logo art is white. The light header bar needs the ink cut of
+   the same file (assets/logo-ink.png); the footer and the dark menu header
+   keep the white one. */
+.offcanvas-header .logo img { display: block; height: 30px; width: auto; }
+
+/* WhatsApp CTAs in WhatsApp green, with the dark label that reads on it. */
+.btn-whatsapp,
+.vehicle .btn-whatsapp,
+.vehicle .sl-btns .btn-whatsapp,
+#fixed-btns a[href*="wa.me"] .btn,
+#fixed-btns a[href*="whatsapp"] .btn,
+.ph-chat-btn {
+    background: #25d366 !important;
+    border-color: #25d366 !important;
+    color: #08210f !important;
+    font-weight: 700;
+}
+.btn-whatsapp:hover,
+.btn-whatsapp:focus,
+.vehicle .btn-whatsapp:hover,
+.vehicle .sl-btns .btn-whatsapp:hover,
+#fixed-btns a[href*="wa.me"]:hover .btn,
+.ph-chat-btn:hover {
+    background: #1fbf5b !important;
+    border-color: #1fbf5b !important;
+    color: #08210f !important;
+}
+
+/* Dropdown chevrons: brass-gold on every select, not the old red. */
+.form-select,
+#search-wrap .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23d9a520'%3E%3Cpath d='M8 11 3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .85rem center;
+    background-size: 14px 10px;
+}
+
+/* Outline buttons sat black on black on the ink panels. */
+.text-bg-primary .btn-outline-secondary,
+.text-bg-primary-l .btn-outline-secondary,
+.text-bg-primary-d .btn-outline-secondary,
+.text-bg-primary .btn-outline-light,
+.text-bg-primary-l .btn-outline-light,
+.text-bg-primary-d .btn-outline-light {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .6);
+    color: #fff;
+}
+.text-bg-primary .btn-outline-secondary:hover,
+.text-bg-primary-l .btn-outline-secondary:hover,
+.text-bg-primary-d .btn-outline-secondary:hover,
+.text-bg-primary .btn-outline-light:hover,
+.text-bg-primary-l .btn-outline-light:hover,
+.text-bg-primary-d .btn-outline-light:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--ph-ink);
+}
+
+/* Footer social icons: bigger tap targets with room between them. */
+.ph-footer .social { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
+.ph-footer .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, .38);
+    color: #fff;
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+.ph-footer .social a:hover, .ph-footer .social a:focus { background: var(--ph-brass); border-color: var(--ph-brass); color: #fff; }
+.offcanvas .social { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
+.offcanvas .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ph-line);
+    color: var(--ph-ink);
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+.offcanvas .social a:hover, .offcanvas .social a:focus { background: var(--ph-ink); color: #fff; }
+
+/* Body-type tiles: the last tile closes the row (--ph-tile-span) instead of
+   leaving a hole to the right of "Everything". */
+.ph-tiles { background-color: var(--ph-line-dark); }
