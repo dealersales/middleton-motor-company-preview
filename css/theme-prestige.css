@@ -1327,3 +1327,9 @@ a.reset-btn,
    bottom edge, which reads fine on the dark scrim). */
 .ph-cta-band--sell .bg { background-position: center 22%; }
 @media (min-width: 992px) { .ph-cta-band--sell { min-height: 560px; } }
+
+
+/* The showroom photo in "Come and see us": the logo sign sits on the right-hand
+   cladding, so an object-position further right keeps the whole sign in the
+   crop (the block is taller than the 3:2 photo, so it trims the sides). */
+.ph-visit-media img { object-position: 70% center; }
