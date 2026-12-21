@@ -1325,4 +1325,5 @@ a.reset-btn,
    right of the car, high in the frame. A centred crop cut the top line off, so
    this band sits a little higher than the default (the car's tyres graze the
    bottom edge, which reads fine on the dark scrim). */
-.ph-cta-band--sell .bg { background-position: center 30%; }
+.ph-cta-band--sell .bg { background-position: center 22%; }
+@media (min-width: 992px) { .ph-cta-band--sell { min-height: 560px; } }
