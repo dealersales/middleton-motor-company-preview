@@ -366,3 +366,29 @@ document.addEventListener('DOMContentLoaded', function() {
             setTimeout(function () { scrub(el); }, 15000);
         });
     })();
+
+/* Opening state in the top bar. The server renders it for the moment the page
+   was generated; a static export would otherwise keep showing that moment for
+   ever. Recompute from the same hours, in Europe/London, on load. */
+(function () {
+    var line = document.querySelector('.ph-state-line');
+    if (!line) return;
+    var hours;
+    try { hours = JSON.parse(line.getAttribute('data-ph-hours') || '{}'); } catch (e) { return; }
+    var chip = line.querySelector('.ph-state');
+    if (!chip) return;
+    var parts;
+    try {
+        parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+        }).formatToParts(new Date());
+    } catch (e) { return; }
+    var get = function (t) { var p = parts.filter(function (x) { return x.type === t; })[0]; return p ? p.value : ''; };
+    var map = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+    var dow = map[get('weekday')];
+    var now = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+    var today = hours[dow];
+    var open = !!(today && today.length >= 2 && now >= today[0] && now < today[1]);
+    chip.textContent = open ? 'Open now' : 'Closed now';
+    chip.classList.toggle('is-closed', !open);
+})();
