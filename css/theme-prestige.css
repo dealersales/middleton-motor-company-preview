@@ -1276,3 +1276,26 @@ a.reset-btn,
 }
 .offcanvas .social a:hover, .offcanvas .social a:focus { background: var(--ph-ink); color: #fff; }
 
+
+
+/* ==========================================================================
+   Preview feedback round 2 - 21 Dec 2026
+   ========================================================================== */
+
+/* The compiled stylesheet (css/style.css) hard-codes .link-underline-secondary
+   to rgba(210, 26, 26, 1) with !important - the old red - because its
+   --bs-secondary was red when it was compiled. Same specificity, later file:
+   ours wins. Covers the Privacy Policy links in the enquiry and part-exchange
+   forms, the footer credits and the 404 sitemap link. */
+.link-underline-secondary {
+    text-decoration-color: var(--ph-gold) !important;
+}
+
+/* .text-bg-secondary is compiled red too (same literal rgb in style.css).
+   The review cards' "Google" badge and the "Website" badge wear it. Gold with
+   an ink label rather than white: white on #d9a520 is 2.2:1, ink is 9.5:1. */
+.text-bg-secondary {
+    background-color: var(--ph-gold) !important;
+    border-color: var(--ph-gold) !important;
+    color: var(--ph-ink) !important;
+}
