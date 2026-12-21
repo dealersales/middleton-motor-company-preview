@@ -1333,3 +1333,18 @@ a.reset-btn,
    cladding, so an object-position further right keeps the whole sign in the
    crop (the block is taller than the 3:2 photo, so it trims the sides). */
 .ph-visit-media img { object-position: 70% center; }
+
+
+/* Brand mark on the homepage hero: the wordmark sitting on the photograph, top
+   left, above the scrim. An element rather than baked into the photo so the
+   mobile hero (which crops the sides) never chops the lettering. */
+.ph-hero-mark {
+    position: absolute;
+    z-index: 2;
+    top: clamp(1.4rem, 4.5vw, 4rem);
+    left: clamp(1rem, 3vw, 3.5rem);
+    width: clamp(180px, 30vw, 400px);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
