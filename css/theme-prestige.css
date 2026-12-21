@@ -1299,3 +1299,23 @@ a.reset-btn,
     border-color: var(--ph-gold) !important;
     color: var(--ph-ink) !important;
 }
+
+
+/* Opening state chip in the top bar: WhatsApp green when open, the old red when
+   closed. The state is re-computed in the browser (site.js) so a static preview
+   export, which freezes the PHP render, never shows yesterday's state. */
+.ph-topbar .ph-state {
+    display: inline-block;
+    background: #25d366;
+    color: #08210f;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: .68rem;
+    line-height: 1.35;
+    padding: 1px .5rem;
+    margin-right: .45rem;
+    vertical-align: 1px;
+    border-radius: 2px;
+}
+.ph-topbar .ph-state.is-closed { background: #d21a1a; color: #fff; }
