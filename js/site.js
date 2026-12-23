@@ -107,9 +107,26 @@ document.addEventListener('DOMContentLoaded', function() {
         hideBanner();
         notifyConsent(obj);
     }
+    // GTM is loaded by the head snippet for returning visitors. This covers the
+    // visitor who accepts on the page they landed on, without forcing a reload.
+    var gtmLoaded = false;
+    function loadGtm() {
+        if (gtmLoaded) return;
+        var m = document.querySelector('meta[name="gtm-id"]');
+        var id = m && m.getAttribute('content');
+        if (!id || id.indexOf('GTM-') !== 0) return;
+        gtmLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+        document.head.appendChild(j);
+    }
     function notifyConsent(obj) {
         var ev = new CustomEvent('southcoates-consent', { detail: obj });
         document.dispatchEvent(ev);
+        if (obj && obj.analytics) loadGtm();
     }
     var startDataLayer = function() { window.dataLayer = window.dataLayer || []; };
 
